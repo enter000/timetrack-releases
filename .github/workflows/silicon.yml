@@ -1,0 +1,42 @@
+name: Apple Silicon launch check
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, empty for the latest
+        required: false
+
+jobs:
+  launch:
+    runs-on: macos-14
+    steps:
+      - name: Download the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          uname -m
+          sw_vers -productVersion
+          gh release download $TAG --repo "$GITHUB_REPOSITORY" -p TimeTrack.zip
+          ditto -x -k TimeTrack.zip .
+          lipo -info TimeTrack.app/Contents/MacOS/TimeTrack
+          codesign -v --arch arm64 TimeTrack.app
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" TimeTrack.app/Contents/Info.plist || true
+
+      - name: Run the arm64 binary for 20 seconds
+        run: |
+          arch -arm64 ./TimeTrack.app/Contents/MacOS/TimeTrack > app.log 2>&1 &
+          pid=$!
+          sleep 20
+          kill -0 "$pid" && echo "still running after 20 s as arm64"
+          screencapture -x screen.png || true
+          kill "$pid"
+          ls -la ~/.timetrack
+          cat app.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen
+          path: screen.png
