@@ -9,7 +9,7 @@ on:
 
 jobs:
   launch:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Download the release
         env:
