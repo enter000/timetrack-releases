@@ -7,10 +7,10 @@
 На скриншотах выдуманные задачи.
 
 <p>
-<img src="screenshots/main.png" width="24%" alt="Главное окно">
-<img src="screenshots/send.png" width="24%" alt="Отправка в трекеры">
-<img src="screenshots/entries.png" width="24%" alt="Записи за сегодня">
-<img src="screenshots/connect.png" width="24%" alt="Подключения">
+<img src="screenshots/main.png" width="24%" align="top" alt="Главное окно">
+<img src="screenshots/send.png" width="24%" align="top" alt="Отправка в трекеры">
+<img src="screenshots/entries.png" width="24%" align="top" alt="Записи за сегодня">
+<img src="screenshots/connect.png" width="24%" align="top" alt="Подключения">
 </p>
 
 Слева направо:
