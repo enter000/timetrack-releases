@@ -2,6 +2,25 @@
 
 Таймер задач ActiveCollab и RuTrack в строке меню macOS 12 и новее, на Apple Silicon и Intel. Здесь только готовые сборки: приложение само проверяет новые версии в этом репозитории.
 
+## Как выглядит
+
+На скриншотах выдуманные задачи.
+
+<table>
+<tr>
+<td><img src="screenshots/main.png" width="210" alt="Главное окно"></td>
+<td><img src="screenshots/send.png" width="210" alt="Отправка в трекеры"></td>
+<td><img src="screenshots/entries.png" width="210" alt="Записи за сегодня"></td>
+<td><img src="screenshots/connect.png" width="210" alt="Подключения"></td>
+</tr>
+<tr valign="top">
+<td>Главное окно: идущий таймер, сводка за день и месяц, список задач</td>
+<td>Отправка в трекеры: по одной записи или всё сразу, с комментарием</td>
+<td>Записи за сегодня: время правится на месте, под записью её заметки</td>
+<td>Подключения: ключи трекеров и нейросеть</td>
+</tr>
+</table>
+
 ## Установка
 
 1. Скачать [TimeTrack.zip](https://github.com/enter000/timetrack-releases/releases/latest/download/TimeTrack.zip), распаковать и перенести `TimeTrack.app` в «Программы».
